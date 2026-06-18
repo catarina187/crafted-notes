@@ -49,10 +49,10 @@
   .new-request-btn:hover{background:var(--accent);color:#fff;}
 
   /* TOP: two-col layout */
-  .sheet-top{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;margin-bottom:80px;}
+  .sheet-top{display:grid;grid-template-columns:0.8fr 1fr;gap:56px;align-items:start;margin-bottom:80px;}
 
   /* LEFT — preview */
-  .preview-wrap{position:relative;width:100%;}
+  .preview-wrap{position:relative;width:100%;max-width:320px;}
   .preview-page{
     background:#fff;
     border:1px solid var(--border);
@@ -89,7 +89,14 @@
   .sheet-composer{font-size:16px;color:var(--ink-muted);margin-bottom:4px;}
   .sheet-instrumentation{font-size:13px;color:var(--ink-faint);margin-bottom:36px;}
 
-  .section-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:12px;}
+  .section-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+  .info-btn{width:15px;height:15px;border-radius:50%;border:1px solid var(--ink-faint);background:none;color:var(--ink-muted);font-size:9px;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:1;flex-shrink:0;text-transform:none;letter-spacing:0;transition:all .18s;}
+  .info-btn:hover{border-color:var(--accent-mid);color:var(--accent-mid);}
+  .info-panel{display:none;background:var(--accent-light);border:1px solid rgba(196,98,45,.18);border-radius:var(--radius-lg);padding:16px 18px;margin:-2px 0 18px;font-size:12px;color:var(--ink-soft);line-height:1.7;}
+  .info-panel.show{display:block;}
+  .info-panel-row{display:flex;gap:10px;padding:4px 0;}
+  .info-panel-key{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--accent-dark);min-width:28px;flex-shrink:0;}
+  .info-panel-val{color:var(--ink-soft);}
 
   /* transposition — clean pill buttons, no sub-text */
   .transp-grid{display:flex;gap:8px;margin-bottom:36px;flex-wrap:wrap;}
@@ -283,7 +290,16 @@
         <span id="audioNoteText">Inclui áudio de demonstração</span>
       </div>
 
-      <div class="section-label" data-i18n="transp_label">Transposição</div>
+      <div class="section-label">
+        <span data-i18n="transp_label">Transposição</span>
+        <button class="info-btn" id="infoBtn" type="button">?</button>
+      </div>
+      <div class="info-panel" id="infoPanel">
+        <div class="info-panel-row"><span class="info-panel-key">Dó</span><span class="info-panel-val" data-i18n="info_do">Flauta, Oboé, Piano, Violino, Violoncelo, Fagote</span></div>
+        <div class="info-panel-row"><span class="info-panel-key">Sib</span><span class="info-panel-val" data-i18n="info_sib">Clarinete, Saxofone Soprano/Tenor, Trompete</span></div>
+        <div class="info-panel-row"><span class="info-panel-key">Mib</span><span class="info-panel-val" data-i18n="info_mib">Saxofone Alto/Barítono, Clarinete em Mib</span></div>
+        <div class="info-panel-row"><span class="info-panel-key">Fá</span><span class="info-panel-val" data-i18n="info_fa">Trompa, Corne Inglês</span></div>
+      </div>
       <div class="transp-grid" id="transpGrid"></div>
 
       <div class="price-row">
@@ -393,6 +409,10 @@ const i18n={
     back:"Voltar à loja",nav_cart:"Carrinho",nav_about:"Sobre mim",
     preview_label:"pré-visualização · primeira página",
     transp_label:"Transposição",price_note:"PDF · entrega imediata",
+    info_do:"Flauta, Oboé, Piano, Violino, Violoncelo, Fagote",
+    info_sib:"Clarinete, Saxofone Soprano/Tenor, Trompete",
+    info_mib:"Saxofone Alto/Barítono, Clarinete em Mib",
+    info_fa:"Trompa, Corne Inglês",
     add_btn:"Adicionar ao carrinho",added_btn:"No carrinho ✓",
     pdf_note:"O PDF será enviado para o teu email após o pagamento.",
     audio_note:"Inclui áudio de demonstração",
@@ -415,6 +435,10 @@ const i18n={
     back:"Back to shop",nav_cart:"Cart",nav_about:"About",
     preview_label:"preview · first page",
     transp_label:"Transposition",price_note:"PDF · instant delivery",
+    info_do:"Flute, Oboe, Piano, Violin, Cello, Bassoon",
+    info_sib:"Clarinet, Soprano/Tenor Saxophone, Trumpet",
+    info_mib:"Alto/Baritone Saxophone, Eb Clarinet",
+    info_fa:"French Horn, English Horn",
     add_btn:"Add to cart",added_btn:"In cart ✓",
     pdf_note:"The PDF will be sent to your email after payment.",
     audio_note:"Includes demonstration audio",
@@ -512,6 +536,10 @@ document.title='Crafted Notes — '+sheet.title;
 
 // events
 document.getElementById('langToggle').addEventListener('click',()=>{ lang=lang==='pt'?'en':'pt'; sessionStorage.setItem('sf_lang',lang); applyLang(); });
+
+document.getElementById('infoBtn').addEventListener('click',()=>{
+  document.getElementById('infoPanel').classList.toggle('show');
+});
 
 document.getElementById('transpGrid').addEventListener('click',e=>{
   const btn=e.target.closest('.transp-btn'); if(!btn) return;
