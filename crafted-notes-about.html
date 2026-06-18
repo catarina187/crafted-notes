@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crafted Notes — Sobre mim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF7F2;--cream-dark:#F2EDE4;--ink:#1E1A16;--ink-soft:#3D3528;
+    --ink-muted:#8A7F72;--ink-faint:#C2B9AD;
+    --accent:#C4622D;--accent-light:#F7EBE3;--accent-mid:#D97640;--accent-dark:#9E4A1E;
+    --border:rgba(30,26,22,0.11);--border-soft:rgba(30,26,22,0.06);
+    --radius:5px;--radius-lg:12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.6;overflow-x:hidden;}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:100;background:var(--cream);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px;}
+  .nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--ink);text-decoration:none;}
+  .nav-logo em{font-style:italic;color:var(--accent-mid);}
+  .nav-links{display:flex;gap:28px;}
+  .nav-links a{font-size:13px;font-weight:400;letter-spacing:.04em;color:var(--ink-muted);text-decoration:none;transition:color .2s;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a.active{color:var(--ink);}
+  .nav-right{display:flex;align-items:center;gap:14px;}
+  .lang-toggle{font-size:11px;letter-spacing:.1em;border:1px solid var(--border);border-radius:99px;padding:5px 13px;cursor:pointer;background:none;color:var(--ink-muted);transition:all .2s;}
+  .lang-toggle:hover{background:var(--ink);color:var(--cream);border-color:var(--ink);}
+
+  /* SCROLL ANIMATIONS */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+  .reveal-left{opacity:0;transform:translateX(-28px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal-left.visible{opacity:1;transform:translateX(0);}
+  .reveal-right{opacity:0;transform:translateX(28px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal-right.visible{opacity:1;transform:translateX(0);}
+
+  /* HERO */
+  .hero{padding:72px 48px 64px;border-bottom:1px solid var(--border);display:grid;grid-template-columns:300px 1fr;gap:72px;align-items:center;}
+  .hero-photo{
+    width:100%;aspect-ratio:3/4;
+    border-radius:var(--radius-lg);
+    background:var(--cream-dark);
+    border:1px solid var(--border);
+    overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+  }
+  .photo-placeholder{
+    display:flex;flex-direction:column;align-items:center;gap:12px;
+    color:var(--ink-faint);
+  }
+  .photo-placeholder svg{opacity:.3;}
+  .photo-placeholder span{font-size:11px;letter-spacing:.06em;opacity:.5;}
+  /* When you add a real photo, replace the div contents with: <img src="catarina.jpg" alt="Catarina" style="width:100%;height:100%;object-fit:cover;"> */
+
+  .hero-text{}
+  .hero-tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-mid);margin-bottom:16px;}
+  .hero-title{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;line-height:1.05;letter-spacing:-.01em;margin-bottom:20px;}
+  .hero-title em{font-style:italic;color:var(--accent-mid);}
+  .hero-intro{font-size:16px;color:var(--ink-soft);line-height:1.8;margin-bottom:28px;max-width:520px;}
+  .hero-tags{display:flex;gap:8px;flex-wrap:wrap;}
+  .tag{font-size:11px;letter-spacing:.05em;padding:5px 14px;border-radius:99px;border:1px solid var(--border);color:var(--ink-muted);}
+
+  /* TIMELINE */
+  .timeline-section{padding:80px 48px;}
+  .section-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-mid);margin-bottom:12px;}
+  .section-title{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:300;line-height:1.15;margin-bottom:52px;}
+  .section-title em{font-style:italic;color:var(--accent-mid);}
+
+  .timeline{position:relative;padding-left:32px;}
+  .timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:1px;background:var(--border);}
+  .timeline-item{position:relative;margin-bottom:40px;}
+  .timeline-item:last-child{margin-bottom:0;}
+  .timeline-dot{position:absolute;left:-37px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent-light);border:2px solid var(--accent-mid);}
+  .timeline-year{font-size:11px;letter-spacing:.08em;color:var(--accent-mid);margin-bottom:5px;text-transform:uppercase;}
+  .timeline-event{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--ink);margin-bottom:5px;}
+  .timeline-desc{font-size:13px;color:var(--ink-muted);line-height:1.6;}
+
+  /* CONCEPT SECTION */
+  .concept-section{
+    padding:80px 48px;
+    background:var(--cream-dark);
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+  }
+  .concept-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;margin-top:48px;}
+  .concept-card{padding:28px;background:var(--cream);border:1px solid var(--border);border-radius:var(--radius-lg);}
+  .concept-icon{width:40px;height:40px;background:var(--accent-light);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+  .concept-icon svg{color:var(--accent-mid);}
+  .concept-card h3{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--ink);margin-bottom:8px;}
+  .concept-card p{font-size:13px;color:var(--ink-soft);line-height:1.7;}
+
+  /* CTA */
+  .cta-section{padding:80px 48px;text-align:center;}
+  .cta-section h2{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300;line-height:1.15;margin-bottom:16px;}
+  .cta-section h2 em{font-style:italic;color:var(--accent-mid);}
+  .cta-section p{font-size:15px;color:var(--ink-soft);max-width:460px;margin:0 auto 32px;line-height:1.7;}
+  .cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .cta-btn-primary{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:400;letter-spacing:.05em;background:var(--accent);color:#fff;border:none;border-radius:99px;padding:13px 32px;cursor:pointer;text-decoration:none;transition:background .2s;}
+  .cta-btn-primary:hover{background:var(--accent-dark);}
+  .cta-btn-secondary{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:400;letter-spacing:.05em;background:none;color:var(--ink-soft);border:1px solid var(--border);border-radius:99px;padding:13px 32px;cursor:pointer;text-decoration:none;transition:all .2s;}
+  .cta-btn-secondary:hover{border-color:var(--ink-soft);color:var(--ink);}
+
+  /* FOOTER */
+  footer{padding:32px 48px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .footer-logo{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--ink-muted);}
+  .footer-logo em{font-style:italic;color:var(--accent-mid);}
+  .footer-links{display:flex;gap:24px;}
+  .footer-links a{font-size:12px;color:var(--ink-muted);text-decoration:none;transition:color .2s;}
+  .footer-links a:hover{color:var(--ink);}
+
+  @media(max-width:720px){
+    nav{padding:0 20px;}.nav-links{display:none;}
+    .hero{padding:40px 20px;grid-template-columns:1fr;gap:32px;}
+    .hero-photo{aspect-ratio:1/1;max-width:200px;}
+    .hero-title{font-size:36px;}
+    .timeline-section,.concept-section,.cta-section{padding:52px 20px;}
+    .concept-grid{grid-template-columns:1fr;}
+    footer{padding:24px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Crafted <em>Notes</em></a>
+  <div class="nav-links">
+    <a href="index.html" data-i18n="nav_shop">Loja</a>
+    <a href="sheetflow-store.html#orders" data-i18n="nav_orders">Pedidos</a>
+    <a href="#" class="active" data-i18n="nav_about">Sobre mim</a>
+  </div>
+  <div class="nav-right">
+    <button class="lang-toggle" id="langToggle">EN</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-photo reveal-left">
+    <div class="photo-placeholder">
+      <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span data-i18n="photo_label">A tua foto aqui</span>
+    </div>
+  </div>
+  <div class="hero-text reveal-right">
+    <div class="hero-tag" data-i18n="hero_tag">Saxofonista · Arranjadora · Professora</div>
+    <h1 class="hero-title" data-i18n-html="hero_title">Olá, sou a <em>Catarina.</em></h1>
+    <p class="hero-intro" data-i18n="hero_intro">A música entrou na minha vida aos 8 anos e nunca mais saiu. O que começou como curiosidade tornou-se paixão, profissão e, hoje, numa forma de partilhar aquilo que mais amo — tornar a música acessível a toda a gente, seja qual for o instrumento ou o nível.</p>
+    <div class="hero-tags">
+      <span class="tag">Saxofone</span>
+      <span class="tag">Finale</span>
+      <span class="tag">Chamber Music</span>
+      <span class="tag">Jazz</span>
+      <span class="tag">Música Portuguesa</span>
+      <span class="tag">Erudito</span>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+  <div class="reveal">
+    <div class="section-label" data-i18n="timeline_label">Percurso</div>
+    <h2 class="section-title" data-i18n-html="timeline_title">Uma vida feita de <em>música.</em></h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year" data-i18n="year1">Aos 8 anos</div>
+      <div class="timeline-event" data-i18n="event1">O início de tudo</div>
+      <div class="timeline-desc" data-i18n="desc1">Os primeiros acordes, as primeiras notas. A música entrou na minha vida de mãos dadas com a curiosidade — e ficou para sempre.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year" data-i18n="year2">Conservatório de Coimbra</div>
+      <div class="timeline-event" data-i18n="event2">Formação clássica</div>
+      <div class="timeline-desc" data-i18n="desc2">Foi aqui que o saxofone se tornou a voz que sempre quis ter. Anos de estudo, de disciplina e de descoberta do que a música pode fazer numa sala cheia de silêncio.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year" data-i18n="year3">Universidade de Évora</div>
+      <div class="timeline-event" data-i18n="event3">Licenciatura em Saxofone</div>
+      <div class="timeline-desc" data-i18n="desc3">Quatro anos a aprofundar a técnica, o repertório e o amor pela música de câmara. Foi em Évora que percebi que queria não só tocar, mas também criar e partilhar.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year" data-i18n="year4">Universidade de Aveiro</div>
+      <div class="timeline-event" data-i18n="event4">Mestrado em Ensino de Música</div>
+      <div class="timeline-desc" data-i18n="desc4">Aprender a ensinar é uma arte em si mesma. O Mestrado deu-me as ferramentas para levar a música a outros, com cuidado, método e paixão.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year" data-i18n="year5">Hoje</div>
+      <div class="timeline-event" data-i18n="event5">Crafted Notes</div>
+      <div class="timeline-desc" data-i18n="desc5">Depois de centenas de arranjos criados à mão, um a um, nasceu este espaço. Um lugar onde qualquer pessoa pode encontrar — ou encomendar — a partitura perfeita para si.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCEPT -->
+<section class="concept-section">
+  <div class="reveal">
+    <div class="section-label" data-i18n="concept_label">O projecto</div>
+    <h2 class="section-title" data-i18n-html="concept_title">Música feita <em>à medida.</em></h2>
+  </div>
+  <div class="concept-grid">
+    <div class="concept-card reveal">
+      <div class="concept-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      </div>
+      <h3 data-i18n="c1_title">Para qualquer instrumento</h3>
+      <p data-i18n="c1_desc">Cada partitura está disponível nas quatro transposições principais — Dó, Sib, Mib e Fá — para que nenhum músico fique de fora.</p>
+    </div>
+    <div class="concept-card reveal">
+      <div class="concept-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </div>
+      <h3 data-i18n="c2_title">Arranjos personalizados</h3>
+      <p data-i18n="c2_desc">Não encontras o que procuras? Diz-me a obra, o conjunto e o nível — crio um arranjo feito especialmente para ti, no prazo combinado.</p>
+    </div>
+    <div class="concept-card reveal">
+      <div class="concept-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </div>
+      <h3 data-i18n="c3_title">PDF imediato</h3>
+      <p data-i18n="c3_desc">Após o pagamento, recebes o teu PDF directamente no email — pronto a imprimir ou a usar no tablet, sem esperas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section reveal">
+  <h2 data-i18n-html="cta_title">Pronto para <em>começar?</em></h2>
+  <p data-i18n="cta_sub">Explora o catálogo ou envia-me um pedido personalizado. Estou aqui para ajudar.</p>
+  <div class="cta-btns">
+    <a class="cta-btn-primary" href="index.html" data-i18n="cta_shop">Ver partituras</a>
+    <a class="cta-btn-secondary" href="sheetflow-store.html#orders" data-i18n="cta_order">Fazer um pedido</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Crafted <em>Notes</em></div>
+  <div class="footer-links">
+    <a href="mailto:catarina@craftednotes.com">catarina@craftednotes.com</a>
+    <a href="#">Termos</a>
+    <a href="#">Privacidade</a>
+  </div>
+</footer>
+
+<script>
+const i18n={
+  pt:{
+    nav_shop:"Loja",nav_orders:"Pedidos",nav_about:"Sobre mim",
+    photo_label:"A tua foto aqui",
+    hero_tag:"Saxofonista · Arranjadora · Professora",
+    hero_title:"Olá, sou a <em>Catarina.</em>",
+    hero_intro:"A música entrou na minha vida aos 8 anos e nunca mais saiu. O que começou como curiosidade tornou-se paixão, profissão e, hoje, numa forma de partilhar aquilo que mais amo — tornar a música acessível a toda a gente, seja qual for o instrumento ou o nível.",
+    timeline_label:"Percurso",
+    timeline_title:"Uma vida feita de <em>música.</em>",
+    year1:"Aos 8 anos",event1:"O início de tudo",desc1:"Os primeiros acordes, as primeiras notas. A música entrou na minha vida de mãos dadas com a curiosidade — e ficou para sempre.",
+    year2:"Conservatório de Coimbra",event2:"Formação clássica",desc2:"Foi aqui que o saxofone se tornou a voz que sempre quis ter. Anos de estudo, de disciplina e de descoberta do que a música pode fazer numa sala cheia de silêncio.",
+    year3:"Universidade de Évora",event3:"Licenciatura em Saxofone",desc3:"Quatro anos a aprofundar a técnica, o repertório e o amor pela música de câmara. Foi em Évora que percebi que queria não só tocar, mas também criar e partilhar.",
+    year4:"Universidade de Aveiro",event4:"Mestrado em Ensino de Música",desc4:"Aprender a ensinar é uma arte em si mesma. O Mestrado deu-me as ferramentas para levar a música a outros, com cuidado, método e paixão.",
+    year5:"Hoje",event5:"Crafted Notes",desc5:"Depois de centenas de arranjos criados à mão, um a um, nasceu este espaço. Um lugar onde qualquer pessoa pode encontrar — ou encomendar — a partitura perfeita para si.",
+    concept_label:"O projecto",concept_title:"Música feita <em>à medida.</em>",
+    c1_title:"Para qualquer instrumento",c1_desc:"Cada partitura está disponível nas quatro transposições principais — Dó, Sib, Mib e Fá — para que nenhum músico fique de fora.",
+    c2_title:"Arranjos personalizados",c2_desc:"Não encontras o que procuras? Diz-me a obra, o conjunto e o nível — crio um arranjo feito especialmente para ti, no prazo combinado.",
+    c3_title:"PDF imediato",c3_desc:"Após o pagamento, recebes o teu PDF directamente no email — pronto a imprimir ou a usar no tablet, sem esperas.",
+    cta_title:"Pronto para <em>começar?</em>",cta_sub:"Explora o catálogo ou envia-me um pedido personalizado. Estou aqui para ajudar.",
+    cta_shop:"Ver partituras",cta_order:"Fazer um pedido",
+  },
+  en:{
+    nav_shop:"Shop",nav_orders:"Orders",nav_about:"About",
+    photo_label:"Your photo here",
+    hero_tag:"Saxophonist · Arranger · Teacher",
+    hero_title:"Hi, I'm <em>Catarina.</em>",
+    hero_intro:"Music entered my life at the age of 8 and never left. What started as curiosity became passion, profession, and today, a way of sharing what I love most — making music accessible to everyone, whatever their instrument or level.",
+    timeline_label:"Journey",
+    timeline_title:"A life made of <em>music.</em>",
+    year1:"Age 8",event1:"Where it all began",desc1:"The first chords, the first notes. Music came into my life hand in hand with curiosity — and it never left.",
+    year2:"Conservatório de Coimbra",event2:"Classical training",desc2:"This is where the saxophone became the voice I always wanted. Years of study, discipline, and discovering what music can do in a room full of silence.",
+    year3:"University of Évora",event3:"Bachelor's in Saxophone",desc3:"Four years deepening technique, repertoire, and love for chamber music. It was in Évora that I realised I wanted not only to play, but to create and share.",
+    year4:"University of Aveiro",event4:"Master's in Music Education",desc4:"Learning to teach is an art in itself. The Master's gave me the tools to bring music to others, with care, method and passion.",
+    year5:"Today",event5:"Crafted Notes",desc5:"After hundreds of arrangements crafted one by one, this space was born. A place where anyone can find — or commission — the perfect score for them.",
+    concept_label:"The project",concept_title:"Music made <em>to measure.</em>",
+    c1_title:"For any instrument",c1_desc:"Each score is available in the four main transpositions — C, B♭, E♭ and F — so no musician is left out.",
+    c2_title:"Custom arrangements",c2_desc:"Can't find what you're looking for? Tell me the piece, the ensemble and the level — I'll create an arrangement made especially for you.",
+    c3_title:"Instant PDF",c3_desc:"After payment, your PDF arrives directly in your inbox — ready to print or use on a tablet, no waiting.",
+    cta_title:"Ready to <em>begin?</em>",cta_sub:"Explore the catalogue or send me a custom request. I'm here to help.",
+    cta_shop:"Browse scores",cta_order:"Make a request",
+  }
+};
+
+let lang = sessionStorage.getItem('sf_lang') || 'pt';
+
+function applyLang(){
+  const t = i18n[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.dataset.i18n; if(t[k]!==undefined) el.textContent=t[k]; });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{ const k=el.dataset.i18nHtml; if(t[k]!==undefined) el.innerHTML=t[k]; });
+  document.getElementById('langToggle').textContent = lang==='pt'?'EN':'PT';
+}
+document.getElementById('langToggle').addEventListener('click',()=>{
+  lang = lang==='pt'?'en':'pt';
+  sessionStorage.setItem('sf_lang', lang);
+  applyLang();
+});
+
+// scroll reveal
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.12});
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el=>observer.observe(el));
+
+applyLang();
+</script>
+</body>
+</html>
